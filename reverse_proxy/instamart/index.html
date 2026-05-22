@@ -1,0 +1,728 @@
+# Modern Global Firearms Encyclopedia UI
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Firearms Encyclopedia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:700px;
+      height:700px;
+      background:radial-gradient(circle,#2563eb55,transparent 70%);
+      top:-200px;
+      left:-200px;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:700px;
+      height:700px;
+      background:radial-gradient(circle,#06b6d455,transparent 70%);
+      bottom:-250px;
+      right:-200px;
+      z-index:-1;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(5,8,22,0.88);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 70px;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      background:linear-gradient(90deg,#60a5fa,#22d3ee);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav a{
+      color:#dbeafe;
+      text-decoration:none;
+      margin-left:25px;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      width:0;
+      height:2px;
+      background:#38bdf8;
+      left:0;
+      bottom:-6px;
+      transition:0.3s;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    nav a:hover{
+      color:#38bdf8;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      flex-direction:column;
+      padding:40px;
+      background:
+      linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.85)),
+      url('https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1800&auto=format&fit=crop') center/cover;
+    }
+
+    .hero span{
+      background:#082f49;
+      color:#7dd3fc;
+      padding:10px 22px;
+      border-radius:40px;
+      margin-bottom:25px;
+      font-size:14px;
+      border:1px solid rgba(125,211,252,0.2);
+    }
+
+    .hero h1{
+      font-size:75px;
+      line-height:1.1;
+      max-width:1000px;
+      margin-bottom:25px;
+    }
+
+    .hero p{
+      max-width:850px;
+      color:#cbd5e1;
+      font-size:20px;
+      line-height:1.8;
+    }
+
+    .hero-buttons{
+      margin-top:40px;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .btn{
+      padding:15px 30px;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:600;
+      transition:0.4s;
+    }
+
+    .primary{
+      background:linear-gradient(90deg,#2563eb,#06b6d4);
+      color:white;
+      box-shadow:0 10px 25px rgba(37,99,235,0.3);
+    }
+
+    .secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.15);
+      color:white;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    .container{
+      width:92%;
+      margin:auto;
+      padding:90px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:48px;
+      margin-bottom:18px;
+      background:linear-gradient(90deg,#60a5fa,#22d3ee);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .section-subtitle{
+      text-align:center;
+      color:#94a3b8;
+      max-width:850px;
+      margin:0 auto 60px;
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-bottom:60px;
+    }
+
+    .controls input,
+    .controls select{
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.08);
+      color:white;
+      padding:16px;
+      border-radius:12px;
+      width:280px;
+      font-size:15px;
+      outline:none;
+    }
+
+    .gun-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,#0f172a,#111827);
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.4s;
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 40px rgba(14,165,233,0.18);
+    }
+
+    .card img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:28px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:8px 16px;
+      border-radius:50px;
+      background:rgba(56,189,248,0.12);
+      color:#7dd3fc;
+      margin-bottom:18px;
+      font-size:13px;
+      font-weight:600;
+      border:1px solid rgba(56,189,248,0.18);
+    }
+
+    .card h3{
+      font-size:32px;
+      margin-bottom:16px;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      line-height:1.8;
+      margin-bottom:12px;
+    }
+
+    .spec-box{
+      background:#020617;
+      padding:16px;
+      border-radius:14px;
+      margin-top:20px;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .models{
+      margin-top:25px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .model-btn{
+      padding:12px 18px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      background:#1e293b;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .model-btn:hover{
+      background:linear-gradient(90deg,#2563eb,#06b6d4);
+    }
+
+    .details{
+      margin-top:22px;
+      background:#020617;
+      border-radius:16px;
+      padding:20px;
+      display:none;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .details img{
+      width:100%;
+      border-radius:12px;
+      margin-bottom:20px;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .details h4{
+      color:#38bdf8;
+      margin-bottom:15px;
+      font-size:26px;
+    }
+
+    .details ul{
+      padding-left:20px;
+    }
+
+    .details li{
+      margin-bottom:12px;
+      color:#cbd5e1;
+      line-height:1.7;
+    }
+
+    .stats{
+      margin-top:90px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+    }
+
+    .stat-box{
+      background:linear-gradient(180deg,#111827,#0f172a);
+      padding:45px;
+      text-align:center;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-box h2{
+      font-size:56px;
+      margin-bottom:15px;
+      color:#38bdf8;
+    }
+
+    footer{
+      margin-top:100px;
+      padding:50px;
+      background:#020617;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    footer h2{
+      color:#38bdf8;
+      margin-bottom:15px;
+      font-size:34px;
+    }
+
+    footer p{
+      color:#94a3b8;
+      line-height:1.8;
+    }
+
+    @media(max-width:768px){
+
+      header{
+        padding:20px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:48px;
+      }
+
+      .hero p{
+        font-size:17px;
+      }
+
+      .section-title{
+        font-size:38px;
+      }
+
+      .controls{
+        flex-direction:column;
+      }
+
+      .controls input,
+      .controls select{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌍 Global Firearms Encyclopedia</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#collection">Collection</a>
+    <a href="#stats">Statistics</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+
+  <span>Worldwide Educational Archive</span>
+
+  <h1>Explore Modern & Historical Firearm Platforms</h1>
+
+  <p>
+    Interactive educational reference covering internationally recognized firearm platforms,
+    historical evolution, model variations, and technical specifications from around the world.
+  </p>
+
+  <div class="hero-buttons">
+    <button class="btn primary" onclick="scrollToCollection()">Explore Collection</button>
+    <button class="btn secondary">View Research</button>
+  </div>
+
+</section>
+
+<div class="container" id="collection">
+
+  <h2 class="section-title">Featured Platforms</h2>
+
+  <p class="section-subtitle">
+    Browse popular global firearm platforms, variants, and educational technical information.
+  </p>
+
+  <div class="controls">
+    <input type="text" placeholder="Search firearm platform...">
+
+    <select>
+      <option>Select Region</option>
+      <option>United States</option>
+      <option>Europe</option>
+      <option>Russia</option>
+      <option>Asia</option>
+    </select>
+  </div>
+
+  <div class="gun-grid">
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1400&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <div class="tag">Modern Rifle Platform</div>
+
+        <h3>AK Series</h3>
+
+        <p>
+          Internationally recognized rifle platform known for durability and historical significance.
+        </p>
+
+        <div class="spec-box">
+          <p><strong>Origin:</strong> Russia</p>
+          <p><strong>Category:</strong> Assault Rifle Platform</p>
+          <p><strong>Known For:</strong> Reliability & Simplicity</p>
+        </div>
+
+        <div class="models">
+          <button class="model-btn" onclick="showDetails('ak47')">AK-47</button>
+          <button class="model-btn" onclick="showDetails('akm')">AKM</button>
+          <button class="model-btn" onclick="showDetails('ak74')">AK-74</button>
+        </div>
+
+        <div class="details" id="ak47">
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop">
+
+          <h4>AK-47 Features</h4>
+
+          <ul>
+            <li>Gas-operated long-stroke piston system</li>
+            <li>Historical Cold War era platform</li>
+            <li>Famous for rugged field performance</li>
+            <li>Wood and steel classic construction variants</li>
+          </ul>
+        </div>
+
+        <div class="details" id="akm">
+          <img src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?q=80&w=1200&auto=format&fit=crop">
+
+          <h4>AKM Features</h4>
+
+          <ul>
+            <li>Stamped receiver lightweight design</li>
+            <li>Improved production efficiency</li>
+            <li>Enhanced muzzle compensation</li>
+            <li>Modernized AK platform variant</li>
+          </ul>
+        </div>
+
+        <div class="details" id="ak74">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop">
+
+          <h4>AK-74 Features</h4>
+
+          <ul>
+            <li>Reduced recoil rifle platform</li>
+            <li>Polymer component integration</li>
+            <li>Improved handling ergonomics</li>
+            <li>Widely adopted modern variant</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <div class="tag">Tactical Rifle Platform</div>
+
+        <h3>AR Series</h3>
+
+        <p>
+          Highly modular platform widely recognized for adaptability and accessory customization.
+        </p>
+
+        <div class="spec-box">
+          <p><strong>Origin:</strong> United States</p>
+          <p><strong>Category:</strong> Modular Tactical Platform</p>
+          <p><strong>Known For:</strong> Lightweight & Modular Design</p>
+        </div>
+
+        <div class="models">
+          <button class="model-btn" onclick="showDetails('m4')">M4</button>
+          <button class="model-btn" onclick="showDetails('ar15')">AR-15</button>
+          <button class="model-btn" onclick="showDetails('mk18')">MK18</button>
+        </div>
+
+        <div class="details" id="m4">
+          <img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?q=80&w=1200&auto=format&fit=crop">
+
+          <h4>M4 Features</h4>
+
+          <ul>
+            <li>Compact carbine platform</li>
+            <li>Adjustable stock mechanism</li>
+            <li>Accessory rail support system</li>
+            <li>Military tactical adoption</li>
+          </ul>
+        </div>
+
+        <div class="details" id="ar15">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+          <h4>AR-15 Features</h4>
+
+          <ul>
+            <li>Modular upper/lower architecture</li>
+            <li>Extensive accessory ecosystem</li>
+            <li>Lightweight aluminum body</li>
+            <li>Sporting and tactical popularity</li>
+          </ul>
+        </div>
+
+        <div class="details" id="mk18">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+
+          <h4>MK18 Features</h4>
+
+          <ul>
+            <li>Short barrel tactical configuration</li>
+            <li>Enhanced maneuverability platform</li>
+            <li>Compact rail integration</li>
+            <li>Close-quarters operational usage</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1400&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <div class="tag">Handgun Platform</div>
+
+        <h3>Glock Series</h3>
+
+        <p>
+          Internationally recognized semi-automatic pistol platform known for lightweight polymer construction.
+        </p>
+
+        <div class="spec-box">
+          <p><strong>Origin:</strong> Austria</p>
+          <p><strong>Category:</strong> Semi-Automatic Handgun</p>
+          <p><strong>Known For:</strong> Reliability & Simplicity</p>
+        </div>
+
+        <div class="models">
+          <button class="model-btn" onclick="showDetails('g17')">G17</button>
+          <button class="model-btn" onclick="showDetails('g19')">G19</button>
+          <button class="model-btn" onclick="showDetails('g34')">G34</button>
+        </div>
+
+        <div class="details" id="g17">
+          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1200&auto=format&fit=crop">
+
+          <h4>G17 Features</h4>
+
+          <ul>
+            <li>Full-size handgun platform</li>
+            <li>Lightweight polymer body</li>
+            <li>High reliability reputation</li>
+            <li>Law enforcement adoption</li>
+          </ul>
+        </div>
+
+        <div class="details" id="g19">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop">
+
+          <h4>G19 Features</h4>
+
+          <ul>
+            <li>Compact balanced configuration</li>
+            <li>Improved portability design</li>
+            <li>Versatile accessory compatibility</li>
+            <li>Popular modern handgun model</li>
+          </ul>
+        </div>
+
+        <div class="details" id="g34">
+          <img src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?q=80&w=1200&auto=format&fit=crop">
+
+          <h4>G34 Features</h4>
+
+          <ul>
+            <li>Extended slide design</li>
+            <li>Competition-oriented platform</li>
+            <li>Enhanced sight radius</li>
+            <li>Optimized trigger system</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="stats" id="stats">
+
+    <div class="stat-box">
+      <h2>120+</h2>
+      <p>Countries Covered</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>500+</h2>
+      <p>Historical Models</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>50+</h2>
+      <p>Platform Categories</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>24/7</h2>
+      <p>Educational Access</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer id="about">
+
+  <h2>Global Firearms Encyclopedia</h2>
+
+  <p>
+    Educational platform for firearm history, model comparison, and technical reference material.
+  </p>
+
+  <br>
+
+  <p>© 2026 Research Archive | All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+  function showDetails(id){
+
+    const allDetails=document.querySelectorAll('.details');
+
+    allDetails.forEach(detail=>{
+      detail.style.display='none';
+    });
+
+    document.getElementById(id).style.display='block';
+  }
+
+  function scrollToCollection(){
+
+    document.getElementById('collection').scrollIntoView({
+      behavior:'smooth'
+    });
+  }
+
+</script>
+
+</body>
+</html>
